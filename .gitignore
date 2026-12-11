@@ -1,0 +1,12 @@
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
+# Editor
+*.swp
+.history/
+# Netlify CLI (if anyone uses it)
+.netlify/
+# Never commit secrets
+.env
+*.pem

@@ -1,0 +1,441 @@
+/* ============================================================
+ *  ABAA Preparatory School — Gallery page (v2.6)
+ *  Loaded only on gallery.html, after css/style.css.
+ *
+ *   1. Album tabs (sliding highlight)
+ *   2. Photo collage — blocks of 7 photos that fill whole rows
+ *      shapes: sq 1×1 · wide 2×1 · tall 1×2 · big 2×2 · xl 4×2
+ *      data-d = tablets & computers (4 columns), data-m = phones (2 columns)
+ *   3. "View more photos" bar
+ *   4. Videos, social pages, share a photo
+ *   5. Full-screen viewer (GLightbox) brand touches
+ *   6. Tablets & phones
+ * ============================================================ */
+
+/* 1 ─ Album tabs ─────────────────────────────────────────── */
+.gal-tabs {
+  position      : relative;
+  display       : flex;
+  justify-content: center;
+  gap           : 4px;
+  width         : max-content;
+  max-width     : 100%;
+  margin        : 0 auto var(--sp-8);
+  padding       : 6px;
+  background    : var(--clr-white);
+  border        : 1px solid var(--clr-border-light);
+  border-radius : var(--radius-full);
+  box-shadow    : 0 8px 28px rgba(89,2,43,0.10);
+}
+.gal-tab {
+  position      : relative;
+  z-index       : 1;
+  display       : inline-flex;
+  align-items   : center;
+  justify-content: center;
+  gap           : 8px;
+  padding       : 10px 16px;
+  border        : 0;
+  border-radius : var(--radius-full);
+  background    : transparent;
+  color         : var(--clr-text-secondary);
+  font-family   : var(--font-body);
+  font-size     : var(--fs-sm);
+  font-weight   : var(--fw-bold);
+  white-space   : nowrap;
+  cursor        : pointer;
+  transition    : color var(--dur-normal) var(--ease-out-cubic);
+}
+.gal-tab i { color: var(--clr-primary); transition: color var(--dur-normal); }
+.gal-tab:hover { color: var(--clr-primary); }
+.gal-tab:focus-visible { outline: 3px solid var(--clr-secondary); outline-offset: 2px; }
+.gal-tab__short { display: none; }
+.gal-tab__count {
+  min-width     : 22px;
+  padding       : 0 7px;
+  border-radius : var(--radius-full);
+  background    : var(--clr-primary-ghost);
+  color         : var(--clr-primary);
+  font-size     : 11px;
+  font-weight   : var(--fw-black);
+  line-height   : 20px;
+  text-align    : center;
+  transition    : background var(--dur-normal), color var(--dur-normal);
+}
+.gal-tab.is-active { color: var(--clr-white); background: var(--clr-primary); }
+.gal-tab.is-active i { color: var(--clr-secondary); }
+.gal-tab.is-active .gal-tab__count { background: var(--clr-secondary); color: var(--clr-text-on-gold); }
+
+/* The maroon highlight slides under the chosen tab (placed by the page script) */
+.gal-tabs__glider {
+  position      : absolute;
+  top           : 0;
+  left          : 0;
+  z-index       : 0;
+  border-radius : var(--radius-full);
+  background    : var(--clr-primary);
+  box-shadow    : 0 6px 16px rgba(89,2,43,0.30);
+  opacity       : 0;
+  pointer-events: none;
+}
+.gal-tabs.has-glider .gal-tab.is-active { background: transparent; }
+.gal-tabs.has-glider .gal-tabs__glider  { opacity: 1; }
+.gal-tabs.is-ready .gal-tabs__glider {
+  transition: transform 0.45s cubic-bezier(.2,.8,.2,1), width 0.45s cubic-bezier(.2,.8,.2,1), height 0.45s cubic-bezier(.2,.8,.2,1);
+}
+
+/* 2 ─ Collage ────────────────────────────────────────────── */
+.gal-grid {
+  list-style            : none;
+  margin                : 0;
+  padding               : 0;
+  display               : grid;
+  grid-template-columns : repeat(auto-fill, minmax(220px, 1fr));   /* plain grid without JavaScript */
+  grid-auto-rows        : 220px;
+  gap                   : 12px;
+}
+.js .gal-grid {
+  grid-template-columns : repeat(4, minmax(0, 1fr));
+  grid-auto-rows        : clamp(120px, 15vw, 205px);
+  grid-auto-flow        : dense;
+}
+@media (min-width: 576px) {
+  .js .gal-item[data-d="wide"] { grid-column: span 2; }
+  .js .gal-item[data-d="tall"] { grid-row: span 2; }
+  .js .gal-item[data-d="big"]  { grid-column: span 2; grid-row: span 2; }
+  .js .gal-item[data-d="xl"]   { grid-column: span 4; grid-row: span 2; }
+  /* Before the script runs: first 14 photos only (matches "first" in data-layout on the gallery) */
+  .js .gal-grid:not(.is-live) > .gal-item:nth-child(n+15) { display: none; }
+}
+
+.gal-item { position: relative; min-width: 0; }
+.gal-tile {
+  position      : absolute;
+  inset         : 0;
+  display       : block;
+  overflow      : hidden;
+  isolation     : isolate;
+  border-radius : 14px;
+  background    : var(--clr-bg-warm);
+  box-shadow    : 0 1px 2px rgba(61,1,24,0.10);
+  color         : var(--clr-white);
+  text-decoration: none;
+}
+/* Bigger pieces of the collage get rounder corners */
+@media (min-width: 576px) {
+  .js .gal-item[data-d="tall"] .gal-tile,
+  .js .gal-item[data-d="wide"] .gal-tile { border-radius: 18px; }
+  .js .gal-item[data-d="big"] .gal-tile,
+  .js .gal-item[data-d="xl"] .gal-tile   { border-radius: 24px; }
+}
+.gal-tile img {
+  width      : 100%;
+  height     : 100%;
+  object-fit : cover;
+  display    : block;
+  transition : transform 0.7s cubic-bezier(.2,.8,.2,1), filter 0.35s ease;
+}
+.gal-tile::after {
+  content    : '';
+  position   : absolute;
+  inset      : 0;
+  z-index    : 0;
+  background : linear-gradient(to top, rgba(40,0,18,0.80) 0%, rgba(40,0,18,0.25) 38%, rgba(40,0,18,0) 60%);
+  opacity    : 0;
+  transition : opacity 0.3s ease;
+}
+.gal-tile__cap {
+  position   : absolute;
+  left       : 14px;
+  right      : 14px;
+  bottom     : 12px;
+  z-index    : 1;
+  display    : flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap        : 6px;
+  opacity    : 0;
+  transform  : translateY(10px);
+  transition : opacity 0.3s ease, transform 0.35s cubic-bezier(.2,.8,.2,1);
+}
+.gal-tile__album {
+  display       : inline-flex;
+  align-items   : center;
+  gap           : 5px;
+  padding       : 2px 9px;
+  border-radius : var(--radius-full);
+  background    : var(--clr-secondary);
+  color         : var(--clr-text-on-gold);
+  font-size     : 11px;
+  font-weight   : var(--fw-black);
+  line-height   : 18px;
+}
+.gal-tile__title {
+  font-family : var(--font-display);
+  font-size   : 1.05rem;
+  line-height : 1.2;
+  text-shadow : 0 1px 10px rgba(0,0,0,0.35);
+}
+.gal-tile__zoom {
+  position      : absolute;
+  top           : 10px;
+  right         : 10px;
+  z-index       : 1;
+  width         : 36px;
+  height        : 36px;
+  display       : grid;
+  place-items   : center;
+  border-radius : 50%;
+  background    : rgba(255,255,255,0.94);
+  color         : var(--clr-primary);
+  font-size     : 0.85rem;
+  opacity       : 0;
+  transform     : scale(0.6);
+  transition    : opacity 0.25s ease, transform 0.3s cubic-bezier(.34,1.56,.64,1);
+}
+
+/* Big and wide photos always show their caption */
+@media (min-width: 576px) {
+  .js .gal-item:is([data-d="big"], [data-d="wide"], [data-d="xl"]) .gal-tile::after,
+  .js .gal-item:is([data-d="big"], [data-d="wide"], [data-d="xl"]) .gal-tile__cap { opacity: 1; transform: none; }
+  .js .gal-item:is([data-d="big"], [data-d="xl"]) .gal-tile__title { font-size: clamp(1.15rem, 2vw, 1.6rem); }
+  .js .gal-item:is([data-d="big"], [data-d="xl"]) .gal-tile__cap { left: 20px; bottom: 18px; }
+}
+
+/* Hover / keyboard focus: the photo leans in, the rest of the collage steps back */
+.gal-tile:hover img,
+.gal-tile:focus-visible img { transform: scale(1.06); }
+.gal-tile:hover::after, .gal-tile:focus-visible::after,
+.gal-tile:hover .gal-tile__cap, .gal-tile:focus-visible .gal-tile__cap { opacity: 1; transform: none; }
+.gal-tile:hover .gal-tile__zoom, .gal-tile:focus-visible .gal-tile__zoom { opacity: 1; transform: none; }
+.gal-tile:focus-visible { outline: 3px solid var(--clr-secondary); outline-offset: 3px; }
+@media (hover: hover) {
+  .gal-grid:hover .gal-tile:not(:hover) img { filter: saturate(0.7) brightness(0.86); }
+}
+
+/* 3 ─ "View more photos" ─────────────────────────────────── */
+.gal-more {
+  display       : flex;
+  flex-direction: column;
+  align-items   : center;
+  gap           : var(--sp-3);
+  margin-top    : var(--sp-8);
+}
+.gal-more__bar {
+  width         : min(320px, 80%);
+  height        : 6px;
+  border-radius : var(--radius-full);
+  background    : var(--clr-primary-ghost);
+  overflow      : hidden;
+}
+.gal-more__bar span {
+  display       : block;
+  height        : 100%;
+  border-radius : inherit;
+  background    : linear-gradient(90deg, var(--clr-primary), var(--clr-secondary));
+  transition    : width 0.5s cubic-bezier(.2,.8,.2,1);
+}
+.gal-more__text { margin: 0; max-width: none; font-size: var(--fs-sm); color: var(--clr-text-muted); }
+.gal-more__text strong { color: var(--clr-text-primary); }
+.gal-more__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--sp-3); margin-top: var(--sp-1); }
+.no-js .gal-tabs, .no-js .gal-more { display: none; }
+
+/* 4 ─ Videos, social pages, share a photo ────────────────── */
+.gal-social {
+  display               : grid;
+  grid-template-columns : minmax(0, 5fr) minmax(0, 7fr);
+  gap                   : clamp(2rem, 5vw, 4rem);
+  align-items           : center;
+}
+.gal-social__intro .section-title { display: block; text-align: left; margin: var(--sp-3) 0 var(--sp-4); }
+.gal-social__intro p { color: var(--clr-text-secondary); max-width: 46ch; }
+.gal-follow { display: flex; flex-wrap: wrap; gap: 10px; margin-top: var(--sp-6); }
+.gal-follow__link {
+  display       : inline-flex;
+  align-items   : center;
+  gap           : 8px;
+  padding       : 10px 16px;
+  border-radius : var(--radius-full);
+  background    : var(--clr-white);
+  border        : 1px solid var(--clr-border-light);
+  color         : var(--clr-text-primary);
+  font-size     : var(--fs-sm);
+  font-weight   : var(--fw-bold);
+  text-decoration: none;
+  transition    : border-color var(--dur-normal), transform var(--dur-normal);
+}
+.gal-follow__link:hover { border-color: var(--clr-primary); transform: translateY(-2px); }
+.gal-follow__link--ig i { color: #C13584; }
+.gal-follow__link--fb i { color: #1877F2; }
+.gal-follow__link--yt i { color: #E00000; }
+
+.gal-videos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.gal-video {
+  display       : flex;
+  flex-direction: column;
+  height        : 100%;
+  overflow      : hidden;
+  border-radius : 20px;
+  background    : var(--clr-white);
+  box-shadow    : var(--shadow-card);
+  color         : var(--clr-text-primary);
+  text-decoration: none;
+  transition    : transform var(--dur-normal) var(--ease-out-cubic), box-shadow var(--dur-normal);
+}
+.gal-video:hover { transform: translateY(-4px); box-shadow: var(--shadow-card-hover); }
+.gal-video:focus-visible { outline: 3px solid var(--clr-secondary); outline-offset: 3px; }
+.gal-video__thumb {
+  position      : relative;
+  aspect-ratio  : 16 / 10;
+  display       : grid;
+  place-items   : center;
+  background    : radial-gradient(circle at 75% 20%, rgba(255,255,255,0.22), transparent 45%), linear-gradient(135deg, var(--c1), var(--c2));
+}
+.gal-video__emoji { font-size: clamp(2.2rem, 4vw, 3rem); filter: drop-shadow(0 4px 10px rgba(0,0,0,0.25)); transition: transform 0.4s cubic-bezier(.34,1.56,.64,1); }
+.gal-video:hover .gal-video__emoji { transform: scale(1.12) rotate(-6deg); }
+.gal-video__tt {
+  position      : absolute;
+  top           : 10px;
+  left          : 10px;
+  padding       : 2px 9px;
+  border-radius : var(--radius-full);
+  background    : rgba(0,0,0,0.40);
+  color         : var(--clr-white);
+  font-size     : 11px;
+  font-weight   : var(--fw-black);
+  line-height   : 20px;
+}
+.gal-video__play {
+  position      : absolute;
+  right         : 10px;
+  bottom        : 10px;
+  width         : 40px;
+  height        : 40px;
+  display       : grid;
+  place-items   : center;
+  border-radius : 50%;
+  background    : var(--clr-white);
+  color         : var(--clr-primary);
+  font-size     : 0.9rem;
+  box-shadow    : 0 4px 14px rgba(0,0,0,0.25);
+  transition    : transform 0.3s cubic-bezier(.34,1.56,.64,1);
+}
+.gal-video__play i { margin-left: 2px; }
+.gal-video:hover .gal-video__play { transform: scale(1.15); }
+.gal-video__body { display: flex; flex-direction: column; gap: 4px; padding: 12px 14px 16px; }
+.gal-video__date { font-size: var(--fs-xs); color: var(--clr-text-muted); font-weight: var(--fw-bold); }
+.gal-video__title { font-family: var(--font-display); font-weight: 400; font-size: var(--fs-md); line-height: 1.25; color: var(--clr-primary); }
+
+/* Dashed edge = "add your photo here" */
+.gal-share {
+  display       : flex;
+  align-items   : center;
+  gap           : var(--sp-5);
+  margin-top    : var(--sp-10);
+  padding       : var(--sp-5) var(--sp-6);
+  border        : 2px dashed rgba(89,2,43,0.25);
+  border-radius : 24px;
+  background    : var(--clr-white);
+}
+.gal-share__icon {
+  flex          : none;
+  width         : 56px;
+  height        : 56px;
+  display       : grid;
+  place-items   : center;
+  border-radius : 16px;
+  background    : var(--clr-secondary);
+  color         : var(--clr-primary);
+  font-size     : 1.4rem;
+  transform     : rotate(-6deg);
+}
+.gal-share__text { flex: 1; margin: 0; max-width: none; color: var(--clr-text-secondary); font-size: var(--fs-sm); line-height: 1.55; }
+.gal-share__text strong { display: block; font-family: var(--font-display); font-weight: 400; font-size: var(--fs-lg); color: var(--clr-primary); margin-bottom: 2px; }
+.gal-share .btn { flex: none; }
+
+/* 5 ─ Full-screen viewer: brand touches ──────────────────── */
+.glightbox-container.glightbox-clean .gslide-title { font-family: var(--font-display); font-weight: 400; color: var(--clr-primary); margin-bottom: 4px; }
+.glightbox-container.glightbox-clean .gslide-desc  { font-family: var(--font-body); color: var(--clr-text-muted); }
+.glightbox-container.glightbox-clean .gclose, .glightbox-container.glightbox-clean .gnext, .glightbox-container.glightbox-clean .gprev { background-color: rgba(89,2,43,0.75); }
+.glightbox-container.glightbox-clean .gclose:hover, .glightbox-container.glightbox-clean .gnext:hover, .glightbox-container.glightbox-clean .gprev:hover { background-color: var(--clr-primary); }
+
+/* 6 ─ Laptops & tablets: the 8 album tabs need about 1180 px in one row,
+       so below that they sit in a 4 × 2 grid ─────────────────────── */
+@media (max-width: 1279px) {
+  .gal-tabs {
+    display               : grid;
+    grid-template-columns : repeat(4, minmax(0, 1fr));
+    width                 : 100%;
+    max-width             : 900px;
+    border-radius         : 22px;
+  }
+  .gal-tab, .gal-tabs__glider { border-radius: 16px; }
+}
+@media (max-width: 991px) {
+  .gal-social { grid-template-columns: 1fr; }
+  .gal-social__intro p { max-width: 60ch; }
+}
+
+/* Phones ─ 2-column collage, tabs as a 4 × 2 grid of icons */
+@media (max-width: 575px) {
+  .gal-tabs { gap: 2px; padding: 5px; margin-bottom: var(--sp-5); }
+  .gal-tab {
+    flex-direction: column;
+    gap           : 3px;
+    padding       : 9px 2px 8px;
+    font-size     : 0.72rem;
+  }
+  .gal-tab i { font-size: 1.05rem; }
+  .gal-tab__label { display: none; }
+  .gal-tab__short { display: block; }
+  .gal-tab__count {
+    position    : absolute;
+    top         : 4px;
+    right       : 4px;
+    min-width   : 18px;
+    padding     : 0 4px;
+    font-size   : 9.5px;
+    line-height : 16px;
+  }
+
+  .js .gal-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 31vw; gap: 8px; }
+  .js .gal-item[data-m="wide"] { grid-column: span 2; }
+  .js .gal-item[data-m="tall"] { grid-row: span 2; }
+  .js .gal-item[data-m="big"]  { grid-column: span 2; grid-row: span 2; }
+  /* Before the script runs: first 7 photos only (matches "first" in data-layout on the gallery) */
+  .js .gal-grid:not(.is-live) > .gal-item:nth-child(n+8) { display: none; }
+  .gal-tile { border-radius: 12px; }
+  .js .gal-item:is([data-m="big"], [data-m="tall"]) .gal-tile { border-radius: 18px; }
+  .js .gal-item:is([data-m="big"], [data-m="wide"]) .gal-tile::after,
+  .js .gal-item:is([data-m="big"], [data-m="wide"]) .gal-tile__cap { opacity: 1; transform: none; }
+  .gal-tile__cap { left: 10px; right: 10px; bottom: 9px; gap: 4px; }
+  .gal-tile__title { font-size: 0.95rem; }
+  .gal-tile__album { font-size: 10px; padding: 1px 7px; }
+  .gal-tile__zoom { display: none; }
+
+  .gal-more { margin-top: var(--sp-6); }
+  .gal-more__actions, .gal-more__actions .btn { width: 100%; justify-content: center; }
+
+  .gal-follow .btn, .gal-follow__link { flex: 1 1 auto; justify-content: center; }
+  .gal-follow .btn { flex-basis: 100%; }
+  .gal-videos { gap: 10px; }
+  .gal-video { border-radius: 16px; }
+  .gal-video__thumb { aspect-ratio: 4 / 3; }
+  .gal-video__tt { font-size: 10px; padding: 1px 7px; }
+  .gal-video__play { width: 34px; height: 34px; right: 8px; bottom: 8px; font-size: 0.75rem; }
+  .gal-video__body { padding: 10px 12px 12px; }
+  .gal-video__title { font-size: 0.95rem; }
+
+  .gal-share { flex-wrap: wrap; gap: var(--sp-3) var(--sp-4); padding: var(--sp-5); margin-top: var(--sp-8); }
+  .gal-share__text { flex: 1 1 calc(100% - 72px); }
+  .gal-share .btn { width: 100%; justify-content: center; }
+}
+
+/* Reduced motion: no gliding or zooming */
+@media (prefers-reduced-motion: reduce) {
+  .gal-tabs.is-ready .gal-tabs__glider, .gal-tile img, .gal-tile__cap, .gal-tile__zoom, .gal-more__bar span { transition: none; }
+  .gal-tile:hover img, .gal-tile:focus-visible img { transform: none; }
+}
+
+/* Videos sit on white so they stand apart from the cream "Keep exploring" block below */
+#videos { background: var(--clr-white); }

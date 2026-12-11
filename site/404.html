@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <!-- Netlify shows this page for every missing address, even deep ones such as
+       /old/page. <base href="/"> makes every link and file below load from the site root. -->
+  <base href="/" />
+
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-KB3TC9L3');</script>
+  <!-- End Google Tag Manager -->
+  <script>document.documentElement.className=document.documentElement.className.replace('no-js','js');</script>
+
+  <title>Page Not Found | ABAA Preparatory School</title>
+  <meta name="description" content="Sorry, we couldn't find that page. Find admissions, programmes, photos and contact details for ABAA Preparatory School, Buloba." />
+  <meta name="robots" content="noindex, follow" />
+  <meta name="theme-color" content="#59022B" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="ABAA Preparatory School" />
+  <meta property="og:title" content="Page Not Found | ABAA Preparatory School" />
+  <meta property="og:image" content="https://abaapreparatory.sc.ug/assets/images/og-images/og-banner.jpg" />
+
+  <link rel="icon" href="favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/images/logo/favicon-32.png" />
+  <link rel="apple-touch-icon" href="assets/images/logo/apple-touch-icon.png" />
+  <link rel="manifest" href="site.webmanifest" />
+
+  <link rel="preload" href="assets/fonts/nunito-latin-var.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/fonts/fredoka-one-latin-400.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="assets/vendor/fontawesome.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/pages/404.css" />
+</head>
+<body>
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe title="Google Tag Manager" src="https://www.googletagmanager.com/ns.html?id=GTM-KB3TC9L3"
+  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+
+  <main class="error-page" id="main-content">
+    <div id="hero-particles" aria-hidden="true"></div>
+
+    <div class="error-content">
+      <a href="./" class="error-logo" aria-label="ABAA Preparatory School home">
+        <img src="assets/images/logo/abaa-logo-128.webp" alt="" width="64" height="64" />
+        <span>ABAA Preparatory School</span>
+      </a>
+      <p class="error-number" aria-hidden="true">404</p>
+      <h1 class="error-title">Page not found</h1>
+      <p class="error-message">The page you’re looking for has moved or no longer exists. These are the pages parents visit most:</p>
+
+      <nav class="error-links" aria-label="Popular pages">
+        <a href="admissions.html"><i class="fa-solid fa-user-plus" aria-hidden="true"></i> Admissions &amp; fees</a>
+        <a href="programs.html"><i class="fa-solid fa-book-open" aria-hidden="true"></i> Programmes</a>
+        <a href="activities.html"><i class="fa-solid fa-futbol" aria-hidden="true"></i> Activities</a>
+        <a href="gallery.html"><i class="fa-solid fa-images" aria-hidden="true"></i> Photo gallery</a>
+        <a href="news.html"><i class="fa-solid fa-newspaper" aria-hidden="true"></i> News &amp; events</a>
+        <a href="contact.html"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Contact &amp; directions</a>
+      </nav>
+
+      <div class="error-actions">
+        <a href="./" class="btn btn-secondary btn-lg"><i class="fa-solid fa-house" aria-hidden="true"></i> Go to the homepage</a>
+        <button type="button" class="btn btn-outline-white btn-lg" id="goBack"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Go back</button>
+      </div>
+    </div>
+  </main>
+
+  <script src="assets/vendor/particles.min.js" defer></script>
+  <script>
+    document.getElementById('goBack').addEventListener('click', function () {
+      if (document.referrer && document.referrer.indexOf(location.host) !== -1) history.back();
+      else location.href = './';
+    });
+    document.addEventListener('DOMContentLoaded', function () {
+      if (typeof particlesJS === 'undefined' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      var small = window.matchMedia('(max-width: 767px)').matches;
+      particlesJS('hero-particles', {
+        particles: {
+          number: { value: small ? 28 : 60, density: { enable: true, value_area: 800 } },
+          color: { value: '#F2C744' }, opacity: { value: 0.4 }, size: { value: 2, random: true },
+          line_linked: { enable: true, distance: 150, color: '#F2C744', opacity: 0.15, width: 1 },
+          move: { enable: true, speed: 1 }
+        },
+        interactivity: { events: { onhover: { enable: !small, mode: 'bubble' } }, modes: { bubble: { size: 6, distance: 200 } } },
+        retina_detect: true
+      });
+    });
+  </script>
+</body>
+</html>

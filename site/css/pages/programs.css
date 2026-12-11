@@ -1,0 +1,224 @@
+/* ============================================================
+ *  ABAA Preparatory School — Programmes page (v2.3)
+ *  Loaded only on programs.html, after css/style.css.
+ *  The sticky tab bar (.prog-tab-bar / .prog-tab) and the
+ *  show/hide of .prog-panel live in style.css §14.
+ *
+ *  1. Tab bar extras (colour dots, class range)
+ *  2. Panel overview: text + photo
+ *  3. Panel cards: year by year, subjects, joining
+ *  4. How we teach — pillars
+ *  5. A day at ABAA — day cards in the swipe rail
+ *  6. Phones & tablets
+ * ============================================================ */
+
+/* 1 ─ Tab bar extras ─────────────────────────────────────────── */
+.prog-tab__dot--green  { background: var(--clr-accent-green); }
+.prog-tab__dot--blue   { background: var(--clr-accent-blue); }
+.prog-tab__dot--maroon { background: var(--clr-primary); }
+.prog-tab__dot--gold   { background: var(--clr-secondary-dark); }
+.prog-tab__sub { font-weight: var(--fw-medium); }
+.prog-tab { font-size: var(--fs-base); }
+
+/* 2 ─ Panel overview ─────────────────────────────────────────── */
+.prog-panels { background: var(--clr-white); }
+.prog-panel  { padding: clamp(2.5rem, 6vw, 5rem) 0; }
+.prog-panel:focus-visible { outline: 3px solid var(--clr-secondary); outline-offset: -3px; }
+.prog-overview {
+  display               : grid;
+  grid-template-columns : 1.1fr 0.9fr;
+  gap                   : clamp(2rem, 5vw, 4rem);
+  align-items           : center;
+  margin-bottom         : clamp(2rem, 4vw, 3rem);
+}
+.prog-overview__title {
+  font-family   : var(--font-display);
+  font-size     : var(--fs-4xl);
+  line-height   : 1.15;
+  color         : var(--clr-primary);
+  margin        : 0 0 var(--sp-4);
+}
+.prog-overview__lead { max-width: none; margin-bottom: var(--sp-3); }
+.prog-overview__text p { max-width: none; }
+.info-pills--left { justify-content: flex-start; margin-top: var(--sp-5); }
+.prog-overview__media {
+  position      : relative;
+  margin        : 0;
+  border-radius : var(--radius-2xl);
+  overflow      : hidden;
+  aspect-ratio  : 4 / 3;
+  box-shadow    : var(--shadow-xl);
+  background    : var(--clr-primary-tint);
+}
+.prog-overview__media img { width: 100%; height: 100%; object-fit: cover; }
+.prog-overview__badge {
+  position      : absolute;
+  left          : var(--sp-4);
+  bottom        : var(--sp-4);
+  display       : inline-flex;
+  align-items   : center;
+  gap           : var(--sp-2);
+  padding       : var(--sp-2) var(--sp-4);
+  border-radius : var(--radius-full);
+  background    : rgba(61,1,24,0.85);
+  color         : var(--clr-secondary);
+  font-weight   : var(--fw-bold);
+  font-size     : var(--fs-sm);
+}
+
+/* 3 ─ Panel cards ────────────────────────────────────────────── */
+.prog-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--sp-5); align-items: stretch; }
+.prog-cards--two { grid-template-columns: repeat(2, 1fr); }
+.prog-card {
+  display        : flex;
+  flex-direction : column;
+  gap            : var(--sp-3);
+  padding        : var(--sp-6);
+  background     : var(--clr-white);
+  border         : 1px solid var(--clr-border-light);
+  border-radius  : var(--radius-card);
+  box-shadow     : var(--shadow-card);
+}
+.prog-card--gold   { background: var(--clr-secondary-light); border-color: rgba(242,199,68,0.55); }
+.prog-card--maroon { background: linear-gradient(135deg, var(--clr-primary-dark), var(--clr-primary)); border-color: transparent; color: var(--clr-white); }
+.prog-card__title {
+  display     : flex;
+  align-items : center;
+  gap         : var(--sp-2);
+  font-family : var(--font-display);
+  font-size   : var(--fs-xl);
+  color       : var(--clr-primary);
+  margin      : 0;
+}
+.prog-card__title i { color: var(--clr-secondary-dark); font-size: 0.9em; }
+.prog-card--maroon .prog-card__title   { color: var(--clr-white); }
+.prog-card--maroon .prog-card__title i { color: var(--clr-secondary); }
+.prog-card .link-more { margin-top: auto; padding-top: var(--sp-2); }
+.prog-card--maroon .link-more { color: var(--clr-secondary); }
+
+.prog-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--sp-3); }
+.prog-step  { display: flex; gap: var(--sp-3); align-items: flex-start; font-size: var(--fs-sm); line-height: 1.55; color: var(--clr-text-secondary); }
+.prog-step strong { color: var(--clr-primary); }
+.prog-step__badge {
+  flex          : 0 0 44px;
+  height        : 44px;
+  display       : grid;
+  place-items   : center;
+  border-radius : var(--radius-full);
+  background    : rgba(76,175,138,0.14);
+  color         : var(--clr-accent-green);
+  font-family   : var(--font-display);
+  font-size     : var(--fs-md);
+}
+.prog-step--top .prog-step__badge { background: var(--clr-secondary); color: var(--clr-text-on-gold); }
+
+.prog-chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+.prog-chips li {
+  padding       : var(--sp-1) var(--sp-3);
+  border-radius : var(--radius-full);
+  background    : var(--clr-primary-ghost);
+  color         : var(--clr-primary);
+  font-size     : var(--fs-sm);
+  font-weight   : var(--fw-semibold);
+}
+.prog-chips li.prog-chip--exam { background: var(--clr-secondary); color: var(--clr-text-on-gold); }
+.prog-card__note { display: flex; align-items: center; gap: var(--sp-2); font-size: var(--fs-xs); color: var(--clr-text-muted); margin: 0; }
+.prog-chip-key   { width: 14px; height: 14px; border-radius: var(--radius-full); background: var(--clr-secondary); }
+
+.prog-list, .prog-checks { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--sp-2); }
+.prog-list li, .prog-checks li {
+  position     : relative;
+  padding-left : 1.6rem;
+  font-size    : var(--fs-sm);
+  line-height  : 1.55;
+  color        : var(--clr-text-secondary);
+}
+.prog-list li::before {
+  content       : '';
+  position      : absolute;
+  left          : 0.35rem;
+  top           : 0.55em;
+  width         : 7px;
+  height        : 7px;
+  border-radius : var(--radius-full);
+  background    : var(--clr-primary);
+}
+.prog-checks li::before {
+  content     : '\2713';
+  position    : absolute;
+  left        : 0;
+  top         : 0;
+  font-weight : var(--fw-bold);
+  color       : var(--clr-accent-green);
+}
+.prog-list strong { color: var(--clr-primary); }
+.prog-card--maroon .prog-checks li          { color: rgba(255,255,255,0.88); }
+.prog-card--maroon .prog-checks li::before  { color: var(--clr-secondary); }
+
+/* 4 ─ How we teach ───────────────────────────────────────────── */
+.pillar-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--sp-4); }
+.pillar.feature-card {
+  display               : grid;
+  grid-template-columns : auto 1fr;
+  column-gap            : var(--sp-4);
+  align-items           : start;
+  align-content         : start;
+  padding               : var(--sp-5);
+}
+.pillar .feature-card__icon  { grid-row: span 2; width: 52px; height: 52px; margin: 0; font-size: 1.5rem; border-radius: var(--radius-lg); }
+.pillar .feature-card__title { font-size: var(--fs-lg); margin: 0 0 var(--sp-1); line-height: 1.25; }
+.pillar .feature-card__desc  { margin: 0; }
+
+/* 5 ─ A day at ABAA ──────────────────────────────────────────── */
+.day-card {
+  position       : relative;
+  display        : flex;
+  flex-direction : column;
+  gap            : var(--sp-2);
+  padding        : var(--sp-5);
+  background     : var(--clr-white);
+  border         : 1px solid var(--clr-border-light);
+  border-left    : 5px solid var(--clr-secondary);
+  border-radius  : var(--radius-card);
+  box-shadow     : var(--shadow-card);
+}
+.day-card--end { border-left-color: var(--clr-primary); background: var(--clr-primary-tint); }
+.day-card__time  { font-family: var(--font-display); font-size: var(--fs-2xl); color: var(--clr-primary); line-height: 1; }
+.day-card__icon  { position: absolute; top: var(--sp-4); right: var(--sp-4); font-size: 1.6rem; }
+.day-card__title { font-family: var(--font-display); font-size: var(--fs-lg); color: var(--clr-text-primary); margin: 0; }
+.day-card__text  { font-size: var(--fs-sm); color: var(--clr-text-secondary); line-height: 1.55; margin: 0; max-width: none; }
+
+/* FAQ subtitle link */
+#faq .section-subtitle a { color: var(--clr-primary); font-weight: var(--fw-bold); }
+
+/* 6 ─ Tablets & phones ───────────────────────────────────────── */
+@media (max-width: 991px) {
+  .prog-overview { grid-template-columns: 1fr; }
+  .prog-overview__media { aspect-ratio: 16 / 8; order: -1; }
+  .prog-cards    { grid-template-columns: 1fr 1fr; }
+  .prog-cards > .prog-card--gold:last-child:nth-child(odd) { grid-column: span 2; }
+  .pillar-grid   { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 768px) {
+  .prog-overview__title { font-size: var(--fs-3xl); }
+  .prog-tab { font-size: var(--fs-sm); }
+}
+@media (max-width: 575px) {
+  .prog-tab__sub, .prog-tab__hide-sm { display: none; }
+  .prog-tab { padding: var(--sp-3) var(--sp-3); gap: 6px; }
+  .prog-tab-bar__inner:not(.is-end) {
+    -webkit-mask-image: linear-gradient(to right, #000 78%, transparent);
+            mask-image: linear-gradient(to right, #000 78%, transparent);
+  }
+  .prog-cards, .prog-cards--two { grid-template-columns: 1fr; }
+  .prog-cards > .prog-card--gold:last-child:nth-child(odd) { grid-column: auto; }
+  .prog-card { padding: var(--sp-5); }
+  .prog-overview { gap: var(--sp-5); margin-bottom: var(--sp-6); }
+  .prog-overview__media { aspect-ratio: 16 / 9; border-radius: var(--radius-xl); }
+  .pillar-grid { grid-template-columns: 1fr; gap: var(--sp-3); }
+  .pillar.feature-card { padding: var(--sp-4); }
+  .pillar .feature-card__icon { width: 44px; height: 44px; font-size: 1.25rem; }
+}
+@media (max-width: 375px) {
+  .prog-overview__title { font-size: var(--fs-2xl); }
+}

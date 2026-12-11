@@ -1,0 +1,10 @@
+{
+  // Live Server shows the website from the site/ folder, like Netlify does.
+  "liveServer.settings.root": "/site",
+  "liveServer.settings.port": 5500,
+  // Keep HTML tidy when you save
+  "files.trimTrailingWhitespace": true,
+  "files.insertFinalNewline": true,
+  "editor.tabSize": 2,
+  "files.exclude": { "**/.DS_Store": true }
+}

@@ -1,0 +1,96 @@
+# ─────────────────────────────────────────────────────────────────────────────
+#  Netlify settings — ABAA Preparatory School website
+#  The website is plain HTML, CSS and JavaScript in the site/ folder.
+#  There is no build step: Netlify publishes site/ exactly as it is in GitHub,
+#  about a minute after every push to the main branch.
+# ─────────────────────────────────────────────────────────────────────────────
+
+[build]
+  publish = "site"
+  command = "echo 'No build step: publishing the site folder as it is'"
+
+# ── Security headers for every page ─────────────────────────────────────────
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "SAMEORIGIN"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=()"
+    Strict-Transport-Security = "max-age=31536000"
+
+# ── Caching ─────────────────────────────────────────────────────────────────
+# HTML, CSS and JavaScript use Netlify's default: browsers check for a newer copy
+# on every visit, so edits show straight away. Nothing needs a version number.
+
+# Fonts never change: keep them for a year.
+[[headers]]
+  for = "/assets/fonts/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+    Access-Control-Allow-Origin = "*"
+
+[[headers]]
+  for = "/assets/vendor/fontawesome-full/webfonts/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+    Access-Control-Allow-Origin = "*"
+
+# Photos and logos: keep for a day, then check again.
+# (To change a photo straight away, give the new file a new name.)
+[[headers]]
+  for = "/assets/images/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400"
+
+[[headers]]
+  for = "/site.webmanifest"
+  [headers.values]
+    Content-Type = "application/manifest+json"
+
+# ── Redirects ───────────────────────────────────────────────────────────────
+# Addresses without ".html" (used by the previous website and in old links)
+# go to the real pages, so search rankings carry over.
+[[redirects]]
+  from = "/about"
+  to = "/about.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/programs"
+  to = "/programs.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/activities"
+  to = "/activities.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/admissions"
+  to = "/admissions.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/news"
+  to = "/news.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/gallery"
+  to = "/gallery.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/contact"
+  to = "/contact.html"
+  status = 301
+  force = true
+
+# Any other missing address shows site/404.html automatically (no rule needed).

@@ -1,0 +1,104 @@
+/* ============================================================
+ *  ABAA Preparatory School — Activities page (v2.5)
+ *  Loaded only on activities.html, after css/style.css.
+ *  Same design as before; this file only:
+ *   1. styles the "What's on" link to News & Events
+ *      (the events calendar moved to news.html#events)
+ *   2. tightens the layouts on tablets and phones so the
+ *      page needs much less scrolling
+ * ============================================================ */
+
+/* 1 ─ What's on → News & Events ─────────────────────────── */
+.act-whatson { padding: var(--sp-12) 0; }
+.act-whatson__card {
+  display         : flex;
+  align-items     : center;
+  gap             : var(--sp-5);
+  padding         : var(--sp-5) var(--sp-8);
+  border-radius   : var(--radius-2xl);
+  background      : linear-gradient(135deg, var(--clr-primary-dark), var(--clr-primary) 60%, var(--clr-primary-light));
+  color           : var(--clr-white);
+  text-decoration : none;
+  box-shadow      : var(--shadow-lg);
+  transition      : transform var(--dur-slow) var(--ease-bounce), box-shadow var(--dur-slow);
+}
+.act-whatson__card:hover { transform: translateY(-4px); box-shadow: var(--shadow-xl); }
+.act-whatson__icon { font-size: 2.4rem; flex-shrink: 0; }
+.act-whatson__text { flex: 1; display: flex; flex-direction: column; gap: 2px; }
+.act-whatson__text strong { font-family: var(--font-display); font-weight: 400; font-size: var(--fs-xl); color: var(--clr-secondary); line-height: 1.25; }
+.act-whatson__text span   { font-size: var(--fs-sm); color: rgba(255,255,255,0.85); }
+.act-whatson__go {
+  display       : inline-flex;
+  align-items   : center;
+  gap           : var(--sp-2);
+  padding       : var(--sp-3) var(--sp-5);
+  border-radius : var(--radius-full);
+  background    : var(--clr-secondary);
+  color         : var(--clr-text-on-gold);
+  font-weight   : var(--fw-bold);
+  font-size     : var(--fs-sm);
+  white-space   : nowrap;
+}
+
+/* 2 ─ Tablets ──────────────────────────────────────────── */
+@media (max-width: 991px) {
+  .act-img-stack { height: 360px; }
+  .act-twin-card__img-wrap { height: 220px; }
+}
+
+/* 2 ─ Phones ───────────────────────────────────────────── */
+@media (max-width: 575px) {
+  /* "All 12 activities": four per row */
+  .act-overview-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sp-2); }
+  .act-overview-item { padding: var(--sp-3) 2px; gap: var(--sp-1); border-radius: var(--radius-lg); }
+  .act-overview-item__emoji { font-size: 1.6rem; }
+  .act-overview-item__name  { font-size: 0.7rem; line-height: 1.2; }
+
+  /* Sports Day: houses and events as compact tiles, two per row */
+  .sports-events-grid { grid-template-columns: 1fr 1fr; gap: var(--sp-2); margin-top: var(--sp-6); }
+  .sports-event-card  { padding: var(--sp-3); text-align: left; display: grid; grid-template-columns: auto 1fr; column-gap: var(--sp-2); align-items: center; }
+  .sports-event-card__icon { grid-row: span 2; font-size: 1.5rem; margin: 0; }
+  .sports-event-card__name { font-size: var(--fs-sm); margin: 0; line-height: 1.2; }
+  .sports-event-card__desc { font-size: 0.68rem; line-height: 1.35; margin: 0; }
+
+  /* Photo stacks and card headers: shorter */
+  .act-img-stack { height: 230px; }
+  .act-twin-card__img-wrap { height: 150px; }
+
+  /* Feature rows: tighter */
+  .act-feat { padding: var(--sp-3) var(--sp-4); gap: var(--sp-3); }
+
+  /* Swimming levels: two per row */
+  .swim-levels { grid-template-columns: 1fr 1fr; gap: var(--sp-2); margin-top: var(--sp-5); }
+  .swim-level  { padding: var(--sp-3) var(--sp-2) var(--sp-4); }
+  .swim-level__emoji { font-size: 1.6rem; }
+  .swim-level__name  { font-size: var(--fs-sm); }
+  .swim-level__skill { font-size: 0.7rem; line-height: 1.4; }
+
+  /* Photo + text sections: less space between the photo and the words */
+  .act-spotlight { gap: var(--sp-6); }
+
+  /* Computer lab, arts, faith: icon beside the title instead of above it */
+  #computing .grid-3 { gap: var(--sp-3) !important; }
+  #computing .feature-card { padding: var(--sp-5); display: grid; grid-template-columns: 48px 1fr; column-gap: var(--sp-3); align-items: center; }
+  #computing .feature-card > * { grid-column: 1 / -1; }
+  #computing .feature-card > .feature-card__icon { grid-column: 1; width: 48px; height: 48px; font-size: 1.5rem !important; margin: 0; border-radius: var(--radius-lg); }
+  #computing .feature-card > .feature-card__title { grid-column: 2; margin: 0; }
+  #computing .feature-card > .feature-card__desc { margin-top: var(--sp-3); }
+
+  /* What's on */
+  .act-whatson { padding: var(--sp-8) 0; }
+  .act-whatson__card { flex-wrap: wrap; gap: var(--sp-3); padding: var(--sp-5); }
+  .act-whatson__icon { font-size: 2rem; }
+  .act-whatson__text { flex: 1 1 calc(100% - 3rem); }
+  .act-whatson__text strong { font-size: var(--fs-lg); }
+  .act-whatson__go { width: 100%; justify-content: center; }
+}
+
+/* 3 ─ "All 12 activities" sits in even rows: 6 + 6 on desktop, 4 + 4 + 4 below */
+@media (min-width: 992px) {
+  .act-overview-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+}
+@media (min-width: 576px) and (max-width: 991px) {
+  .act-overview-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}

@@ -1,0 +1,28 @@
+{
+  "name": "ABAA Preparatory School",
+  "short_name": "ABAA School",
+  "description": "Day and boarding school in Buloba, Wakiso, Uganda: Nursery (K.1–K.3) and Primary 1–7.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#FFF9F4",
+  "theme_color": "#59022B",
+  "icons": [
+    {
+      "src": "assets/images/logo/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/images/logo/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/images/logo/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

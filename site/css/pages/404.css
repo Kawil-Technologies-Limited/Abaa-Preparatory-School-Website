@@ -1,0 +1,106 @@
+/* 404.html — "Page not found" (v2.7). Loaded after css/style.css. */
+
+.error-page {
+  position        : relative;
+  min-height      : 100vh;
+  min-height      : 100svh;
+  display         : flex;
+  align-items     : center;
+  justify-content : center;
+  padding         : var(--sp-10) var(--sp-4);
+  overflow        : hidden;
+  text-align      : center;
+  color           : var(--clr-white);
+  background-color: var(--clr-primary-dark, #3D0118);
+  background-image:
+    linear-gradient(to bottom, rgba(89,2,43,0.70), rgba(20,5,10,0.94)),
+    url('../../assets/images/404.jpg');
+  background-image:
+    linear-gradient(to bottom, rgba(89,2,43,0.70), rgba(20,5,10,0.94)),
+    image-set(url('../../assets/images/404.webp') type('image/webp'), url('../../assets/images/404.jpg') type('image/jpeg'));
+  background-size    : cover;
+  background-position: center;
+}
+
+#hero-particles { position: absolute; inset: 0; z-index: 1; opacity: 0.45; pointer-events: none; }
+
+.error-content { position: relative; z-index: 2; width: 100%; max-width: 680px; }
+
+.error-logo {
+  display        : inline-flex;
+  align-items    : center;
+  gap            : var(--sp-3);
+  color          : var(--clr-white);
+  font-family    : var(--font-display);
+  font-size      : var(--fs-md);
+  text-decoration: none;
+}
+.error-logo img { width: 48px; height: 48px; border-radius: 50%; background: var(--clr-white); }
+
+.error-number {
+  margin          : var(--sp-6) 0 0;
+  font-family     : var(--font-display);
+  font-size       : clamp(5.5rem, 18vw, 10rem);
+  line-height     : 1;
+  background      : linear-gradient(135deg, #F2C744 0%, #FFFFFF 50%, #F2C744 100%);
+  -webkit-background-clip: text;
+  background-clip : text;
+  color           : transparent;
+  filter          : drop-shadow(0 10px 20px rgba(0,0,0,0.45));
+}
+.error-title {
+  margin     : var(--sp-2) 0 var(--sp-3);
+  font-family: var(--font-display);
+  font-size  : clamp(1.75rem, 5vw, 2.5rem);
+  color      : var(--clr-secondary);
+}
+.error-message {
+  max-width  : 520px;
+  margin     : 0 auto var(--sp-6);
+  font-size  : var(--fs-md);
+  line-height: 1.6;
+  color      : rgba(255,255,255,0.9);
+}
+
+.error-links {
+  display              : grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap                  : var(--sp-2);
+  margin-bottom        : var(--sp-8);
+}
+.error-links a {
+  display        : flex;
+  align-items    : center;
+  gap            : var(--sp-2);
+  padding        : 12px 14px;
+  border-radius  : 14px;
+  background     : rgba(255,255,255,0.08);
+  border         : 1px solid rgba(255,255,255,0.18);
+  color          : var(--clr-white);
+  font-size      : var(--fs-sm);
+  font-weight    : var(--fw-bold);
+  text-align     : left;
+  text-decoration: none;
+  transition     : background var(--dur-normal), border-color var(--dur-normal), transform var(--dur-normal);
+}
+.error-links a i { color: var(--clr-secondary); width: 18px; text-align: center; }
+.error-links a:hover { background: rgba(255,255,255,0.16); border-color: var(--clr-secondary); transform: translateY(-2px); }
+.error-links a:focus-visible, .error-logo:focus-visible { outline: 3px solid var(--clr-secondary); outline-offset: 3px; }
+
+.error-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--sp-3); }
+
+/* One short entrance, CSS only (no script needed) */
+@media (prefers-reduced-motion: no-preference) {
+  .error-content > * { animation: errorIn 0.6s cubic-bezier(.2,.8,.2,1) both; }
+  .error-content > :nth-child(2) { animation-delay: 0.08s; }
+  .error-content > :nth-child(3) { animation-delay: 0.16s; }
+  .error-content > :nth-child(4) { animation-delay: 0.22s; }
+  .error-content > :nth-child(5) { animation-delay: 0.28s; }
+  .error-content > :nth-child(6) { animation-delay: 0.34s; }
+}
+@keyframes errorIn { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+
+@media (max-width: 575px) {
+  .error-links { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .error-actions .btn { width: 100%; justify-content: center; }
+}

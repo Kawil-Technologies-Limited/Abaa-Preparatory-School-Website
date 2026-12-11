@@ -1,0 +1,236 @@
+/* ============================================================
+ *  ABAA Preparatory School — Homepage styles (v2.2)
+ *  Loaded only on index.html, after css/style.css.
+ *
+ *  1. Find your way — one tile for every page
+ *  2. Welcome / why families choose ABAA (summary of about.html)
+ *  3. Admissions card — term dates, countdown, 3 steps
+ *  4. Life at ABAA — social buttons under the photo rail
+ *  5. Phones
+ * ============================================================ */
+
+/* 1 ─ Find your way ─────────────────────────────────────────── */
+.quick-links {
+  background : var(--clr-bg-warm);
+  padding    : calc(var(--section-padding-y) * 0.7) 0;
+}
+.quick-links .section-header { margin-bottom: var(--sp-10); }
+.quick-links__grid {
+  display               : grid;
+  grid-template-columns : repeat(4, 1fr);
+  gap                   : var(--sp-4);
+  list-style            : none;
+  margin                : 0;
+  padding               : 0;
+}
+.quick-links__grid > li { min-width: 0; }
+.quick-link {
+  display         : flex;
+  flex-direction  : column;
+  align-items     : center;
+  gap             : var(--sp-2);
+  height          : 100%;
+  padding         : var(--sp-5) var(--sp-3);
+  text-align      : center;
+  text-decoration : none;
+  background      : var(--clr-white);
+  border          : 1px solid var(--clr-border-light);
+  border-radius   : var(--radius-card);
+  box-shadow      : var(--shadow-card);
+  transition      : transform var(--dur-slow) var(--ease-bounce),
+                    box-shadow var(--dur-slow) var(--ease-out-cubic),
+                    border-color var(--dur-slow);
+}
+.quick-link:hover {
+  transform    : translateY(-6px);
+  box-shadow   : var(--shadow-card-hover);
+  border-color : var(--clr-secondary);
+}
+.quick-link__icon {
+  width           : 56px;
+  height          : 56px;
+  display         : grid;
+  place-items     : center;
+  border-radius   : var(--radius-lg);
+  font-size       : 1.4rem;
+  transition      : transform var(--dur-slow) var(--ease-bounce);
+}
+.quick-link:hover .quick-link__icon { transform: scale(1.1) rotate(-6deg); }
+.quick-link__title {
+  font-family : var(--font-display);
+  font-size   : var(--fs-lg);
+  color       : var(--clr-primary);
+  line-height : 1.2;
+}
+.quick-link__hint {
+  font-size   : var(--fs-sm);
+  color       : var(--clr-text-muted);
+  line-height : 1.35;
+}
+@media (min-width: 1200px) {
+  .quick-links__grid { grid-template-columns: repeat(8, 1fr); gap: var(--sp-3); }
+  .quick-link { padding: var(--sp-5) var(--sp-2); }
+  .quick-link__title { font-size: var(--fs-md); }
+}
+
+/* 2 ─ Welcome / why ABAA ────────────────────────────────────── */
+.why-section__layout   { align-items: center; gap: clamp(2rem, 5vw, 5rem); }
+.why-section__title    { text-align: left; margin-bottom: var(--sp-4); }
+.why-section__lead     { max-width: none; margin-bottom: var(--sp-8); }
+.why-points {
+  display               : grid;
+  grid-template-columns : 1fr 1fr;
+  gap                   : var(--sp-3);
+}
+.why-point.feature-card {
+  display               : grid;
+  grid-template-columns : auto 1fr;
+  column-gap            : var(--sp-3);
+  align-items           : start;
+  align-content         : start;
+  padding               : var(--sp-4);
+}
+.why-point .feature-card__icon {
+  grid-row      : span 2;
+  width         : 44px;
+  height        : 44px;
+  margin        : 0;
+  font-size     : 1.15rem;
+  border-radius : var(--radius-md);
+}
+.why-point .feature-card__title { font-size: var(--fs-md); margin: 0 0 2px; line-height: 1.25; }
+.why-point .feature-card__desc  { margin: 0; line-height: 1.5; }
+
+/* 3 ─ Admissions card ──────────────────────────────────────── */
+.home-admit { padding: calc(var(--section-padding-y) * 0.8) 0; }
+.home-admit__card {
+  position      : relative;
+  overflow      : hidden;
+  border-radius : var(--radius-2xl);
+  color         : var(--clr-white);
+  background    : linear-gradient(135deg, var(--clr-primary-dark) 0%, var(--clr-primary) 55%, var(--clr-primary-light) 100%);
+  box-shadow    : var(--shadow-xl);
+}
+.home-admit__card::before {               /* soft gold sun, top right */
+  content       : '';
+  position      : absolute;
+  width         : 340px;
+  height        : 340px;
+  top           : -140px;
+  right         : -90px;
+  border-radius : 50%;
+  background    : rgba(242,199,68,0.16);
+  z-index       : 0;
+}
+.home-admit__inner {
+  display               : grid;
+  grid-template-columns : 1.1fr 1fr;
+  gap                   : clamp(2rem, 4vw, 4rem);
+  align-items           : center;
+  padding               : clamp(1.75rem, 5vw, 4rem);
+}
+.home-admit__eyebrow {
+  background        : rgba(255,255,255,0.12);
+  color             : var(--clr-secondary);
+  border-left-color : var(--clr-secondary);
+}
+.home-admit__title {
+  font-family   : var(--font-display);
+  font-size     : var(--fs-4xl);
+  line-height   : 1.15;
+  color         : var(--clr-white);
+  margin        : 0 0 var(--sp-3);
+}
+.home-admit__text {
+  font-size     : var(--fs-md);
+  line-height   : var(--lh-relaxed);
+  color         : rgba(255,255,255,0.88);
+  max-width     : 52ch;
+  margin-bottom : var(--sp-5);
+}
+.home-admit__countdown {
+  display       : inline-flex;
+  align-items   : center;
+  gap           : var(--sp-3);
+  padding       : var(--sp-3) var(--sp-4);
+  margin-bottom : var(--sp-6);
+  border-radius : var(--radius-lg);
+  background    : rgba(242,199,68,0.14);
+  border        : 1px solid rgba(242,199,68,0.40);
+  font-size     : var(--fs-sm);
+  color         : var(--clr-white);
+}
+.home-admit__countdown i      { color: var(--clr-secondary); font-size: 1.1rem; }
+.home-admit__countdown strong { color: var(--clr-secondary); font-size: var(--fs-md); }
+.home-admit__actions { display: flex; flex-wrap: wrap; gap: var(--sp-3); }
+
+.admit-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--sp-3); }
+.admit-step {
+  display       : flex;
+  align-items   : flex-start;
+  gap           : var(--sp-4);
+  padding       : var(--sp-4) var(--sp-5);
+  border-radius : var(--radius-xl);
+  background    : rgba(255,255,255,0.08);
+  border        : 1px solid rgba(255,255,255,0.16);
+  transition    : background var(--dur-normal), transform var(--dur-slow) var(--ease-bounce);
+}
+.admit-step:hover { background: rgba(255,255,255,0.13); transform: translateX(4px); }
+.admit-step__num {
+  flex          : 0 0 44px;
+  height        : 44px;
+  display       : grid;
+  place-items   : center;
+  border-radius : var(--radius-full);
+  background    : var(--clr-secondary);
+  color         : var(--clr-text-on-gold);
+  font-family   : var(--font-display);
+  font-size     : 1.25rem;
+}
+.admit-step__title { display: block; font-family: var(--font-display); font-size: var(--fs-lg); color: var(--clr-white); margin-bottom: 2px; }
+.admit-step__text  { display: block; font-size: var(--fs-sm); line-height: 1.55; color: rgba(255,255,255,0.85); }
+.admit-step__text a { color: var(--clr-secondary); font-weight: var(--fw-bold); text-decoration: underline; text-underline-offset: 3px; }
+
+/* 4 ─ Life at ABAA ─────────────────────────────────────────── */
+.page-index .social-strip__platforms { justify-content: center; margin: var(--sp-8) 0 0; }
+.social-platform-btn__handle { font-weight: var(--fw-medium); opacity: 0.8; }
+
+/* 5 ─ Tablets & phones ─────────────────────────────────────── */
+@media (max-width: 991px) {
+  .why-section__layout { grid-template-columns: 1fr; }
+  .home-admit__inner   { grid-template-columns: 1fr; }
+  /* touch screens: swipe + dots; the arrows sat on top of the quote text */
+  .testimonials-swiper .swiper-button-prev,
+  .testimonials-swiper .swiper-button-next { display: none; }
+}
+@media (max-width: 575px) {
+  .quick-links .section-header { margin-bottom: var(--sp-6); }
+  .quick-links__grid  { gap: var(--sp-2); }
+  .quick-link         { padding: var(--sp-3) var(--sp-1); gap: var(--sp-1); border-radius: var(--radius-lg); }
+  .quick-link__icon   { width: 44px; height: 44px; font-size: 1.1rem; border-radius: var(--radius-md); }
+  .quick-link__title  { font-family: var(--font-body); font-weight: var(--fw-extrabold, 800); font-size: 0.8rem; }
+  .quick-link__hint   { display: none; }
+
+  .why-section__image:nth-child(n+3) { display: none; }
+  .why-points          { gap: var(--sp-2); }
+  .why-point.feature-card { grid-template-columns: 1fr; padding: var(--sp-3); }
+  .why-point .feature-card__icon { grid-row: auto; width: 38px; height: 38px; font-size: 1rem; margin-bottom: var(--sp-2); }
+  .section-actions--left { justify-content: center; }
+  .section-actions--left .btn { width: 100%; justify-content: center; }
+
+  .home-admit__card    { border-radius: var(--radius-xl); }
+  .home-admit__actions .btn { width: 100%; justify-content: center; }
+  .home-admit__countdown { display: flex; }
+  .admit-step          { padding: var(--sp-3) var(--sp-4); }
+  .page-index .social-strip__platforms { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-2); }
+  .page-index .social-platform-btn { justify-content: center; padding: var(--sp-3); }
+  .social-platform-btn__handle { display: none; }
+}
+@media (max-width: 374px) {
+  .quick-links__grid { gap: 6px; }
+  .quick-link        { padding: var(--sp-3) 2px; }
+  .quick-link__title { font-size: 0.7rem; hyphens: auto; overflow-wrap: anywhere; }
+}
+/* admissions title follows the section-title scale (48 / 30 / 24px) */
+@media (max-width: 768px) { .home-admit__title { font-size: var(--fs-3xl); } }
+@media (max-width: 375px) { .home-admit__title { font-size: var(--fs-2xl); } }

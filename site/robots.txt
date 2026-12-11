@@ -1,0 +1,5 @@
+# ABAA Preparatory School — https://abaapreparatory.sc.ug
+User-agent: *
+Allow: /
+
+Sitemap: https://abaapreparatory.sc.ug/sitemap.xml
